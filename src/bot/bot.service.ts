@@ -98,7 +98,10 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async startQuiz(ctx: Context, telegramUserId: number): Promise<void> {
-    const session = this.sessionService.create(telegramUserId);
+    const session = this.sessionService.create(
+      telegramUserId,
+      this.quizService.createSessionQuestions(),
+    );
 
     await ctx.reply('🚀 Начинаем! Для каждого изображения выберите один вариант ответа.', {
       reply_markup: { remove_keyboard: true },
@@ -124,7 +127,7 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
       return;
     }
 
-    const question = this.quizService.getQuestion(imageIndex);
+    const question = this.quizService.getQuestion(session.questions, imageIndex);
 
     if (!question) {
       await ctx.reply('⚠️ Не удалось найти это изображение.');
@@ -168,14 +171,14 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async sendCurrentQuestion(ctx: Context, session: QuizSession): Promise<void> {
-    const question = this.quizService.getQuestion(session.currentImageIndex);
+    const question = this.quizService.getQuestion(session.questions, session.currentImageIndex);
 
     if (!question) {
       await this.sendResult(ctx, session);
       return;
     }
 
-    const text = `🖼️ Шаг ${session.currentImageIndex + 1} из ${this.quizService.totalQuestions}\n\n${question.title}\n\nЭто изображение создано ИИ или нет?`;
+    const text = `🖼️ Шаг ${session.currentImageIndex + 1} из ${session.questions.length}\n\n${question.title}\n\nВыберите вариант ответа: ИИ или не ИИ.`;
 
     await sendQuizMessage(
       ctx,
@@ -187,7 +190,7 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
 
   private async sendResult(ctx: Context, session: QuizSession): Promise<void> {
     await ctx.reply(
-      `🎉 Игра завершена!\n\n📊 Результат: ${session.score} из ${this.quizService.totalQuestions}.\n\n${this.quizService.getResult(session.score)}\n\n🔎 Критическая насмотренность особенно важна в современном мире: дипфейки становятся убедительнее, поэтому полезно не только искать визуальные признаки ИИ, но и проверять источник, контекст, дату и подтверждение информации в других источниках.\n\nГлавный вывод: одного взгляда недостаточно, чтобы надёжно установить происхождение изображения.`,
+      `🎉 Игра завершена!\n\n📊 Результат: ${session.score} из ${session.questions.length}.\n\n${this.quizService.getResult(session.score, session.questions.length)}\n\n🔎 Критическая насмотренность особенно важна в современном мире: дипфейки становятся убедительнее, поэтому полезно не только искать визуальные признаки ИИ, но и проверять источник, контекст, дату и подтверждение информации в других источниках.\n\nГлавный вывод: одного взгляда недостаточно, чтобы надёжно установить происхождение изображения.`,
       { reply_markup: createRestartKeyboard() },
     );
   }

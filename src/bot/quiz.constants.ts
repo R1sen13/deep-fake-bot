@@ -1,41 +1,122 @@
-import { QuizQuestion } from './bot.types';
+import { resolve } from 'node:path';
+import { InputFile } from 'grammy';
+import { QuizPair } from './bot.types';
 
-// TODO: replace the placeholders with the final images, answers and explanations.
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
+function imagePath(folder: 'ai' | 'not-ai', fileName: string): InputFile {
+  return new InputFile(resolve(__dirname, '../../shared', folder, fileName));
+}
+
+export const QUIZ_PAIRS: QuizPair[] = [
   {
-    id: 'image-1',
-    title: 'Изображение 1',
-    correctAnswer: 'ai',
-    explanation: 'Здесь позже появится разбор признаков первого изображения.',
+    id: '01',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '01.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-обработка: образ Сэмюэла Л. Джексона показан очень реалистично, он ест фаст фуд, похожий на "Вкусно и точка", но изображение не является кадром из фильма.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '01.png'),
+      correctAnswer: 'not_ai',
+      explanation: '🎬 Это реальный кадр из «Криминального чтива»: персонаж Джулс Виннфилд ест бургер Big Kahuna Burger — вымышленного гавайского фастфуд-бренда из фильма.',
+    },
   },
   {
-    id: 'image-2',
-    title: 'Изображение 2',
-    correctAnswer: 'not_ai',
-    explanation: 'Здесь позже появится разбор признаков второго изображения.',
+    id: '02',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '02.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-обработка: в руках Туко показан прозрачный пакет с голубыми кристаллами, визуально отсылающий к запрещённому веществу из вселенной «Во все тяжкие».',
+    },
+    notAi: {
+      image: imagePath('not-ai', '02.png'),
+      correctAnswer: 'not_ai',
+      explanation: '📺 Это реальный кадр из рекламной кампании PopCorners «Breaking Good» 2023 года: Raymond Cruz вернулся к роли Туко Саламанки, а в руках у персонажа — упаковка PopCorners.',
+    },
   },
   {
-    id: 'image-3',
-    title: 'Изображение 3',
-    correctAnswer: 'ai',
-    explanation: 'Здесь позже появится разбор признаков третьего изображения.',
+    id: '03',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '03.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-обработка: Киану Ривз изображён в образе Джона Уика с оружием. Реалистичный образ персонажа не означает, что перед нами настоящий кадр из фильма.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '03.png'),
+      correctAnswer: 'not_ai',
+      explanation: '🎮 Это реальная фотография Киану Ривза на презентации Xbox во время E3 2019, где он представлял Cyberpunk 2077 и общался с аудиторией.',
+    },
   },
   {
-    id: 'image-4',
-    title: 'Изображение 4',
-    correctAnswer: 'not_ai',
-    explanation: 'Здесь позже появится разбор признаков четвёртого изображения.',
+    id: '04',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '04.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-обработка: в фоне рядом с Райаном Гослингом изменили промо-текст на название политической партии.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '04.png'),
+      correctAnswer: 'not_ai',
+      explanation: '🎬 Это реальная фотография Райана Гослинга на промокампании фильма «The Fall Guy» («Каскадёры», 2024). Надпись на фоне — название фильма, а мелкий текст сообщает о его выходе в кинотеатрах.',
+    },
   },
   {
-    id: 'image-5',
-    title: 'Изображение 5',
-    correctAnswer: 'ai',
-    explanation: 'Здесь позже появится разбор признаков пятого изображения.',
+    id: '05',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '05.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-обработка: Брэд Питт стилизован под Тайлера Дёрдена из «Бойцовского клуба» — с красной кожаной курткой и цветными очками на красной дорожке.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '05.png'),
+      correctAnswer: 'not_ai',
+      explanation: '📸 Это обычная фотография Брэда Питта на красной дорожке: чёрный костюм, естественное освещение и фон мероприятия.',
+    },
   },
   {
-    id: 'image-6',
-    title: 'Изображение 6',
-    correctAnswer: 'not_ai',
-    explanation: 'Здесь позже появится разбор признаков шестого изображения.',
+    id: '06',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '06.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-портрет: человек снят крупным планом на светлом фоне. Такие изображения могут выглядеть естественно, поэтому полезно дополнительно проверять источник, а не полагаться только на первое впечатление.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '06.jpg'),
+      correctAnswer: 'not_ai',
+      explanation: '📸 Это обычная фотография человека крупным планом. На изображении заметны естественная текстура кожи, отдельные волоски и неоднородное освещение лица.',
+    },
+  },
+  {
+    id: '07',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '07.png'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-портрет: человек в белой рубашке находится в размытом интерьере. Изображение выглядит как деловая фотография, но само по себе такое впечатление не подтверждает реальность снимка.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '07.jpg'),
+      correctAnswer: 'not_ai',
+      explanation: '📸 Это обычный портрет человека на светлом фоне: видны естественная текстура волос и кожи, а также небольшая асимметрия черт лица.',
+    },
+  },
+  {
+    id: '08',
+    title: 'Реальное ли это изображение?',
+    ai: {
+      image: imagePath('ai', '08.jpg'),
+      correctAnswer: 'ai',
+      explanation: '🤖 Это ИИ-портрет: человек в коралловой футболке снят фронтально на однотонном фоне. Изображение выглядит аккуратно и правдоподобно, поэтому одного визуального впечатления недостаточно для проверки.',
+    },
+    notAi: {
+      image: imagePath('not-ai', '08.jpg'),
+      correctAnswer: 'not_ai',
+      explanation: '📸 Это обычная фотография человека в деловом костюме на улице. Размытый фон, естественные тени, детали одежды и изъяны лица создают вид обычного фотопортрета.',
+    },
   },
 ];

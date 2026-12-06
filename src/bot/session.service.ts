@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { QuizSession } from './bot.types';
+import { QuizQuestion, QuizSession } from './bot.types';
 
 @Injectable()
 export class SessionService {
@@ -9,12 +9,13 @@ export class SessionService {
     return this.sessions.get(telegramUserId);
   }
 
-  create(telegramUserId: number): QuizSession {
+  create(telegramUserId: number, questions: QuizQuestion[]): QuizSession {
     const session: QuizSession = {
       telegramUserId,
       score: 0,
       currentImageIndex: 0,
       status: 'in_progress',
+      questions,
     };
 
     this.sessions.set(telegramUserId, session);
